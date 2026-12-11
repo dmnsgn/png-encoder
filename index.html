@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>png-encoder by Damien Seguin (https://github.com/dmnsgn)</title>
+    <style>
+      :root {
+        --color-dark: #222222;
+        --color-light: #f2f2f2;
+        --color-accent: #95171d;
+      }
+
+      body {
+        margin: 0;
+        overscroll-behavior: none;
+        font-family: sans-serif;
+        color: var(--color-dark);
+        background-color: var(--color-light);
+      }
+
+      main {
+        padding: 0 20px;
+      }
+
+      figure {
+        margin: 20px 0;
+      }
+      figure a,
+      figure img {
+        display: block;
+      }
+      figure img {
+        width: 100%;
+        max-width: 1920px;
+        height: auto;
+      }
+      figcaption {
+        font-size: 14px;
+      }
+    </style>
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+  </head>
+  <body>
+    <main>
+      <h1>png-encoder</h1>
+      <p>
+        Each image below is encoded in this page from a typed array of pixels.
+        Click one to download its PNG.
+      </p>
+    </main>
+    <script type="module" async src="web_modules/es-module-shims.js"></script>
+    <script type="importmap-shim" src="web_modules/import-map.json"></script>
+    <script type="module-shim" src="examples/index.js"></script>
+  </body>
+</html>

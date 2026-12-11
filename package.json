@@ -1,0 +1,66 @@
+{
+  "name": "png-encoder",
+  "version": "1.0.0",
+  "description": "Encode pixels to PNG with their color space: 8 or 16-bit, SDR or HDR, streamed through the native CompressionStream.",
+  "keywords": [
+    "png",
+    "encoder",
+    "encode",
+    "image",
+    "pixels",
+    "rgba",
+    "alpha",
+    "imagedata",
+    "16-bit",
+    "float16",
+    "color-space",
+    "hdr",
+    "cicp",
+    "display-p3",
+    "rec2100",
+    "pq",
+    "hlg",
+    "webgpu",
+    "compressionstream"
+  ],
+  "homepage": "https://github.com/dmnsgn/png-encoder",
+  "bugs": "https://github.com/dmnsgn/png-encoder/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dmnsgn/png-encoder.git"
+  },
+  "funding": [
+    {
+      "type": "individual",
+      "url": "https://paypal.me/dmnsgn"
+    },
+    {
+      "type": "individual",
+      "url": "https://commerce.coinbase.com/checkout/56cbdf28-e323-48d8-9c98-7019e72c97f3"
+    }
+  ],
+  "license": "MIT",
+  "author": "Damien Seguin (https://github.com/dmnsgn)",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "main": "./index.js",
+  "types": "./types/index.d.ts",
+  "scripts": {
+    "test": "node --test"
+  },
+  "packageManager": "npm@11.12.1",
+  "engines": {
+    "node": ">=26.0.0",
+    "snowdev": ">=3.0.0-alpha.6"
+  },
+  "devDependencies": {
+    "es-module-shims": "^2.8.4",
+    "pex-color": "^2.3.0"
+  }
+}
