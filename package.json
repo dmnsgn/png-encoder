@@ -54,13 +54,13 @@
   "scripts": {
     "test": "node --test"
   },
+  "devDependencies": {
+    "es-module-shims": "^2.8.4",
+    "pex-color": "^2.3.0"
+  },
   "packageManager": "npm@11.12.1",
   "engines": {
     "node": ">=26.0.0",
     "snowdev": ">=3.0.0-alpha.6"
-  },
-  "devDependencies": {
-    "es-module-shims": "^2.8.4",
-    "pex-color": "^2.3.0"
   }
 }

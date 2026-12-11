@@ -59,48 +59,63 @@ readBuffer.unmap();
 
 <!-- api-start -->
 
+## Modules
+
+<dl>
+<dt><a href="#module_pngEncoder">pngEncoder</a></dt>
+<dd></dd>
+</dl>
+
+## Typedefs
+
+<dl>
+<dt><a href="#ImageColorSpace">ImageColorSpace</a> : <code>&quot;srgb&quot;</code> | <code>&quot;srgb-linear&quot;</code> | <code>&quot;display-p3&quot;</code> | <code>&quot;display-p3-linear&quot;</code> | <code>&quot;rec2100-pq&quot;</code> | <code>&quot;rec2100-hlg&quot;</code></dt>
+<dd><p>Color space of encoded pixels: a canvas <code>PredefinedColorSpace</code>, or a CSS
+  Color HDR <code>color()</code> name.</p>
+</dd>
+<dt><a href="#ImagePixels">ImagePixels</a> : <code>object</code></dt>
+<dd><p><code>ImageData</code>&#39;s fields, plus <code>Uint16Array</code> data
+  and the Rec. 2100 color spaces: an <code>ImageData</code> is one. RGBA, top row
+  first.</p>
+</dd>
+</dl>
+
 <a name="module_pngEncoder"></a>
 
 ## pngEncoder
-
-- [pngEncoder](#module_pngEncoder)
-  - [encodePng(pixels)](#exp_module_pngEncoder--encodePng) ⇒ <code>Promise.&lt;Blob&gt;</code> ⏏
-    - [~ImageColorSpace](#module_pngEncoder--encodePng..ImageColorSpace) : <code>&quot;srgb&quot;</code> \| <code>&quot;srgb-linear&quot;</code> \| <code>&quot;display-p3&quot;</code> \| <code>&quot;display-p3-linear&quot;</code> \| <code>&quot;rec2100-pq&quot;</code> \| <code>&quot;rec2100-hlg&quot;</code>
-    - [~ImagePixels](#module_pngEncoder--encodePng..ImagePixels) : <code>object</code>
 
 <a name="exp_module_pngEncoder--encodePng"></a>
 
 ### encodePng(pixels) ⇒ <code>Promise.&lt;Blob&gt;</code> ⏏
 
-Encode pixels as an RGBA PNG: 8-bit from a `Uint8Array` or
-`Uint8ClampedArray`, 16-bit from a `Uint16Array` or a `Float16Array`, clamped
-to 0–1. The color space is written as an `sRGB` chunk, or a `cICP` one for
-the others.
+Encode pixels as an RGBA PNG, 8 or 16-bit from the `data` array type, tagged
+with their color space in an `sRGB` or `cICP` chunk.
 
 `data` is read until the promise settles: don't modify it before.
 
 **Kind**: Exported function
 
-| Param  | Type                                                                   |
-| ------ | ---------------------------------------------------------------------- |
-| pixels | [<code>ImagePixels</code>](#module_pngEncoder--encodePng..ImagePixels) |
+| Param  | Type                                     |
+| ------ | ---------------------------------------- |
+| pixels | [<code>ImagePixels</code>](#ImagePixels) |
 
-<a name="module_pngEncoder--encodePng..ImageColorSpace"></a>
+<a name="ImageColorSpace"></a>
 
-#### encodePng~ImageColorSpace : <code>&quot;srgb&quot;</code> \| <code>&quot;srgb-linear&quot;</code> \| <code>&quot;display-p3&quot;</code> \| <code>&quot;display-p3-linear&quot;</code> \| <code>&quot;rec2100-pq&quot;</code> \| <code>&quot;rec2100-hlg&quot;</code>
+## ImageColorSpace : <code>&quot;srgb&quot;</code> \| <code>&quot;srgb-linear&quot;</code> \| <code>&quot;display-p3&quot;</code> \| <code>&quot;display-p3-linear&quot;</code> \| <code>&quot;rec2100-pq&quot;</code> \| <code>&quot;rec2100-hlg&quot;</code>
 
 Color space of encoded pixels: a canvas `PredefinedColorSpace`, or a CSS
 Color HDR `color()` name.
 
-**Kind**: inner typedef of [<code>encodePng</code>](#exp_module_pngEncoder--encodePng)
-<a name="module_pngEncoder--encodePng..ImagePixels"></a>
+**Kind**: global typedef
+<a name="ImagePixels"></a>
 
-#### encodePng~ImagePixels : <code>object</code>
+## ImagePixels : <code>object</code>
 
 `ImageData`'s fields, plus `Uint16Array` data
-and the Rec. 2100 color spaces: an `ImageData` is one. RGBA, top row first.
+and the Rec. 2100 color spaces: an `ImageData` is one. RGBA, top row
+first.
 
-**Kind**: inner typedef of [<code>encodePng</code>](#exp_module_pngEncoder--encodePng)
+**Kind**: global typedef
 **Properties**
 
 | Name         | Type                                                                                                               | Default                       | Description                                                                                                                                    |
@@ -108,7 +123,7 @@ and the Rec. 2100 color spaces: an `ImageData` is one. RGBA, top row first.
 | data         | <code>Uint8Array</code> \| <code>Uint8ClampedArray</code> \| <code>Uint16Array</code> \| <code>Float16Array</code> |                               | Straight alpha, with the color space's transfer function applied. The array type sets the bit depth. `Float16Array` values are clamped to 0–1. |
 | width        | <code>number</code>                                                                                                |                               |                                                                                                                                                |
 | height       | <code>number</code>                                                                                                |                               |                                                                                                                                                |
-| [colorSpace] | [<code>ImageColorSpace</code>](#module_pngEncoder--encodePng..ImageColorSpace)                                     | <code>&quot;srgb&quot;</code> |                                                                                                                                                |
+| [colorSpace] | [<code>ImageColorSpace</code>](#ImageColorSpace)                                                                   | <code>&quot;srgb&quot;</code> |                                                                                                                                                |
 
 <!-- api-end -->
 
